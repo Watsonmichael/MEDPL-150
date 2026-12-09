@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The One-Hour Gap - Interactive Story</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #1b1528 0%, #2c1e3d 55%, #3b1c2a 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .game-card {
+      width: 100%;
+      max-width: 680px;
+      background: rgba(18, 16, 26, 0.92);
+      border: 2px solid #7b4fa3;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: #d8c7eb;
+      background: rgba(123, 79, 163, 0.2);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 12px 0;
+      font-size: 1.5rem;
+    }
+
+    p {
+      margin: 0 0 24px 0;
+      line-height: 1.65;
+      font-size: 1.05rem;
+      color: #f3eff8;
+    }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    button {
+      width: 100%;
+      text-align: left;
+      padding: 14px 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: #b83a3a;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #7b4fa3;
+    }
+
+    button.secondary {
+      background: #2f2940;
+    }
+
+    button.secondary:hover {
+      background: #4b3f6b;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-card" id="game"></div>
+
+  <script>
+    const scenes = {
+      start: {
+        location: "Campus Library",
+        time: "1 Hour Left",
+        title: "Waking Up Between Classes",
+        text: "You wake up from a nap in the library and check the clock. You have 1 hour before your next class starts.",
+        choices: [
+          { label: "Scroll on TikTok", next: "tiktok" },
+          { label: "Go to the Park", next: "park" },
+          { label: "Sleep more", next: "sleep" }
+        ]
+      },
+      tiktok: {
+        location: "Campus Library",
+        time: "35 Mins Left",
+        title: "Scrolling on TikTok",
+        text: "You scroll on TikTok during your gap and get reminded of a deadline coming up for an assignment.",
+        choices: [
+          { label: "Use the remainder of your gap to work on the assignment", next: "endingOntime" },
+          { label: "Keep scrolling", next: "lateBridge" }
+        ]
+      },
+      park: {
+        location: "The Park",
+        time: "40 Mins Left",
+        title: "Heading to the Park",
+        text: "You leave the school to go to the park and grab a snack on the way out.",
+        choices: [
+          { label: "Get to the park and sit down", next: "endingOntime" },
+          { label: "Get to the park and walk around", next: "lateBridge" }
+        ]
+      },
+      sleep: {
+        location: "Campus Library",
+        time: "Class Missed",
+        title: "Sleeping More",
+        text: "You go back to sleep for the rest of your gap and end up missing an entire class.",
+        choices: [
+          { label: "Go home", next: "endingHome" }
+        ]
+      },
+      lateBridge: {
+        location: "Campus Hallway",
+        time: "Out of Time",
+        title: "Time Slipped Away",
+        text: "Before you know it, your break is up and class is already starting.",
+        choices: [
+          { label: "Rush to class (arrive late)", next: "endingLate" },
+          { label: "Skip it and go home", next: "endingHome" }
+        ]
+      },
+      endingOntime: {
+        location: "Classroom",
+        time: "Ending 1 of 3 — On Time",
+        title: "Ending: On Time",
+        text: "Whether you started your assignment or sat down to recharge at the park, you make it to class on time.",
+        choices: [
+          { label: "Play Again", next: "start", secondary: true }
+        ]
+      },
+      endingLate: {
+        location: "Classroom Door",
+        time: "Ending 2 of 3 — Late",
+        title: "Ending: Late to Class",
+        text: "You end up rushing to class and walking in late after things already got started.",
+        choices: [
+          { label: "Play Again", next: "start", secondary: true }
+        ]
+      },
+      endingHome: {
+        location: "Heading Home",
+        time: "Ending 3 of 3 — Go Home",
+        title: "Ending: Go Home",
+        text: "Your class is gone or you decided not to bother rushing in—time to head home.",
+        choices: [
+          { label: "Play Again", next: "start", secondary: true }
+        ]
+      }
+    };
+
+    function renderScene(key) {
+      const scene = scenes[key];
+      const container = document.getElementById("game");
+      container.innerHTML = `
+        <div class="hud">
+          <span>${scene.location}</span>
+          <span>${scene.time}</span>
+        </div>
+        <h1>${scene.title}</h1>
+        <p>${scene.text}</p>
+        <div class="choices">
+          ${scene.choices.map((choice, i) => `
+            <button class="${choice.secondary ? "secondary" : ""}" data-index="${i}">
+              ${choice.label}
+            </button>
+          `).join("")}
+        </div>
+      `;
+
+      container.querySelectorAll("button").forEach((btn, i) => {
+        btn.addEventListener("click", () => renderScene(scene.choices[i].next));
+      });
+    }
+
+    renderScene("start");
+  </script>
+</body>
+</html>

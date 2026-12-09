@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Running Late</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-image: url('bg-late.jpg');
+      background-size: cover;
+      background-position: center;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .status-bar {
+      background-color: rgba(15, 15, 20, 0.85);
+      border-bottom: 2px solid #b83a3a;
+      padding: 14px 30px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+    }
+
+    .story-box {
+      background-color: rgba(15, 15, 20, 0.86);
+      border-top: 3px solid #b83a3a;
+      max-width: 820px;
+      width: 90%;
+      margin: 0 auto 40px auto;
+      padding: 30px 40px;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      margin-top: 0;
+      color: #ffb3b3;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .choices {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    a.choice-btn {
+      background-color: #b83a3a;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 20px;
+      font-weight: bold;
+      border: 1px solid #ffffff;
+    }
+
+    a.choice-btn:hover {
+      background-color: #7b4fa3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="status-bar">
+    <span>Location: On the Way to Class</span>
+    <span>Status: Running Late!</span>
+  </div>
+
+  <div class="story-box">
+    <h1>Out of Time</h1>
+    <p>
+      You lost track of the clock—between scrolling endlessly or walking around until your legs got tired, your break is over and class is already starting. What do you do now?
+    </p>
+    <div class="choices">
+      <a href="ending-late.html" class="choice-btn">Rush to class anyway</a>
+      <a href="ending-home.html" class="choice-btn">Give up and go home</a>
+    </div>
+  </div>
+
+</body>
+</html>

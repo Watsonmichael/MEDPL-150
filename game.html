@@ -182,33 +182,30 @@
       }
     };
 
-    function renderScene(key) {
+function renderScene(key) {
       const scene = scenes[key];
-      document.body.style.backgroundImage = `url('${scene.bg}')`;
+      document.body.style.backgroundImage = "url('" + scene.bg + "')";
 
       const container = document.getElementById("game");
-      container.innerHTML = `
-        <div class="hud">
-          <span>${scene.location}</span>
-          <span>${scene.time}</span>
-        </div>
-        <h1>${scene.title}</h1>
-        <p>${scene.text}</p>
-        <div class="choices">
-          ${scene.choices.map((choice, i) => `
-            <button class="${choice.secondary ? "secondary" : ""}" data-index="${i}">
-              ${choice.label}
-            </button>
-          `).join("")}
-        </div>
-      `;
+      const buttonsHtml = scene.choices.map(function(choice, i) {
+        const cls = choice.secondary ? ' class="secondary"' : "";
+        return '<button' + cls + ' data-index="' + i + '">' + choice.label + "</button>";
+      }).join("");
 
-      container.querySelectorAll("button").forEach((btn, i) => {
-        btn.addEventListener("click", () => renderScene(scene.choices[i].next));
+      container.innerHTML =
+        '<div class="hud">' +
+          "<span>" + scene.location + "</span>" +
+          "<span>" + scene.time + "</span>" +
+        "</div>" +
+        "<h1>" + scene.title + "</h1>" +
+        "<p>" + scene.text + "</p>" +
+        '<div class="choices">' + buttonsHtml + "</div>";
+
+      container.querySelectorAll("button").forEach(function(btn, i) {
+        btn.addEventListener("click", function() {
+          renderScene(scene.choices[i].next);
+        });
       });
     }
 
     renderScene("start");
-  </script>
-</body>
-</html>

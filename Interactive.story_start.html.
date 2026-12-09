@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The One-Hour Gap - Start</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-image: url('bg-library.jpg');
+      background-size: cover;
+      background-position: center;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .status-bar {
+      background-color: rgba(15, 15, 20, 0.85);
+      border-bottom: 2px solid #7b4fa3;
+      padding: 14px 30px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .story-box {
+      background-color: rgba(15, 15, 20, 0.86);
+      border-top: 3px solid #b83a3a;
+      max-width: 820px;
+      width: 90%;
+      margin: 0 auto 40px auto;
+      padding: 30px 40px;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      margin-top: 0;
+      color: #e2d1f3;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .choices {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    a.choice-btn {
+      background-color: #b83a3a;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 20px;
+      font-weight: bold;
+      border: 1px solid #ffffff;
+      transition: background-color 0.2s ease;
+    }
+
+    a.choice-btn:hover {
+      background-color: #7b4fa3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="status-bar">
+    <span>Location: Campus Library</span>
+    <span>Time Remaining: 1 Hour Before Next Class</span>
+  </div>
+
+  <div class="story-box">
+    <h1>Waking Up Between Classes</h1>
+    <p>
+      You blink awake at a quiet table in the library after taking a nap between classes. Checking your phone, you realize you still have exactly 1 hour before your next lecture starts. How do you spend your gap?
+    </p>
+    <div class="choices">
+      <a href="tiktok.html" class="choice-btn">Scroll on TikTok</a>
+      <a href="park.html" class="choice-btn">Go to the Park</a>
+      <a href="sleep.html" class="choice-btn">Sleep more</a>
+    </div>
+  </div>
+
+</body>
+</html>

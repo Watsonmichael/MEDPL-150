@@ -13,7 +13,10 @@
       margin: 0;
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, #1b1528 0%, #2c1e3d 55%, #3b1c2a 100%);
+      background-color: #1b1528;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       color: #ffffff;
       display: flex;
       align-items: center;
@@ -24,11 +27,11 @@
     .game-card {
       width: 100%;
       max-width: 680px;
-      background: rgba(18, 16, 26, 0.92);
+      background: rgba(18, 16, 26, 0.90);
       border: 2px solid #7b4fa3;
       border-radius: 14px;
       padding: 28px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
 
     .hud {
@@ -37,7 +40,7 @@
       gap: 12px;
       font-size: 0.85rem;
       color: #d8c7eb;
-      background: rgba(123, 79, 163, 0.2);
+      background: rgba(123, 79, 163, 0.25);
       padding: 10px 14px;
       border-radius: 8px;
       margin-bottom: 20px;
@@ -91,8 +94,9 @@
   <div class="game-card" id="game"></div>
 
   <script>
-    const scenes = {bg: "IMG_WAKE_UP.HEIC"
+    const scenes = {
       start: {
+        bg: "IMG_WAKE_UP.HEIC",
         location: "Campus Library",
         time: "1 Hour Left",
         title: "Waking Up Between Classes",
@@ -103,7 +107,8 @@
           { label: "Sleep more", next: "sleep" }
         ]
       },
-      tiktok: {"IMG_SCROLL.JPG"
+      tiktok: {
+        bg: "IMG_SCROLL.JPG",
         location: "Campus Library",
         time: "35 Mins Left",
         title: "Scrolling on TikTok",
@@ -113,7 +118,8 @@
           { label: "Keep scrolling", next: "lateBridge" }
         ]
       },
-      park: {"IMG_PARK.HEIC"
+      park: {
+        bg: "IMG_PARK.HEIC",
         location: "The Park",
         time: "40 Mins Left",
         title: "Heading to the Park",
@@ -123,7 +129,8 @@
           { label: "Get to the park and walk around", next: "lateBridge" }
         ]
       },
-      sleep: {"IMG_SLEEP.JPG"
+      sleep: {
+        bg: "IMG_SLEEP.JPG",
         location: "Campus Library",
         time: "Class Missed",
         title: "Sleeping More",
@@ -132,7 +139,8 @@
           { label: "Go home", next: "endingHome" }
         ]
       },
-      lateBridge: {"IMG_RUSH.JPG"
+      lateBridge: {
+        bg: "IMG_RUSH.JPG",
         location: "Campus Hallway",
         time: "Out of Time",
         title: "Time Slipped Away",
@@ -142,7 +150,8 @@
           { label: "Skip it and go home", next: "endingHome" }
         ]
       },
-      endingOntime: {"IMG_CHILL.HEIC"
+      endingOntime: {
+        bg: "IMG_CHILL.HEIC",
         location: "Classroom",
         time: "Ending 1 of 3 — On Time",
         title: "Ending: On Time",
@@ -151,7 +160,8 @@
           { label: "Play Again", next: "start", secondary: true }
         ]
       },
-      endingLate: {"IMG_LATE.JPG"
+      endingLate: {
+        bg: "IMG_LATE.JPG",
         location: "Classroom Door",
         time: "Ending 2 of 3 — Late",
         title: "Ending: Late to Class",
@@ -160,7 +170,8 @@
           { label: "Play Again", next: "start", secondary: true }
         ]
       },
-      endingHome: {"IMG_HOME.JPG"
+      endingHome: {
+        bg: "IMG_HOME.JPG",
         location: "Heading Home",
         time: "Ending 3 of 3 — Go Home",
         title: "Ending: Go Home",
@@ -173,6 +184,8 @@
 
     function renderScene(key) {
       const scene = scenes[key];
+      document.body.style.backgroundImage = `url('${scene.bg}')`;
+
       const container = document.getElementById("game");
       container.innerHTML = `
         <div class="hud">

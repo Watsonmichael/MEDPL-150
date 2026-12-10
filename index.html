@@ -107,37 +107,83 @@
       <!-- Add a link or description here if required -->
     </div>
 
-  <div>
-  <strong>Homework List</strong>
-  <ul>
-    <li>Homework #1: Cropping and Resizing Images &amp; Tonal
-      <ul>
-        <li><a href="01.png">01.png</a></li>
-        <li><a href="HW1.jpg">HW1.jpg</a></li>
-      </ul>
-    </li>
-    <li>Homework 2 - Cropping and Resizing Images
-      <ol>
-        <li>Image A</li>
-        <li>Image B</li>
-      </ol>
-    </li>
-    <li>Homework #2: Depth of Field / Homework 3 - Depth of Field and Camera Raw
-      <ol>
-        <li>Depth of Field exercises</li>
-        <li>Field Blur exercise</li>
-      </ol>
-    </li>
-    <li>Homework #3 &amp; 4: Social Campaign - Photomontage — <a href="PHOTOMONTAGE HW.jpg">PHOTOMONTAGE HW.jpg</a></li>
-    <li>Homework 5: Emotive Eye &amp; Illustrated Environment / Homework #5 &amp; #6
-      <ol>
-        <li>Emotive Eye — <a href="01.png">01.png</a></li>
-        <li>Illustrated Environment — <a href="SHAPEHW (1)-2.jpg">SHAPEHW (1)-2.jpg</a></li>
-      </ol>
-    </li>
-    <li>Homework #7 Two Animated GIFs</li>
-    <li>Homework #9 Interactive Story — <a href="game.html">game.html</a> (<a href="Interactive_story_start.html">Interactive_story_start.html</a>)</li>
-  </ul>
+ <style>
+  .hw-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: #39ff14;
+  }
+
+  .hw-grid strong,
+  .hw-grid a,
+  .hw-grid li {
+    color: #39ff14;
+  }
+
+  .hw-box {
+    border: 1px solid #39ff14;
+    border-radius: 10px;
+    padding: 14px 18px;
+    background: rgba(15, 25, 18, 0.75);
+  }
+
+  .hw-box ul,
+  .hw-box ol {
+    margin: 8px 0 0 20px;
+  }
+</style>
+
+<div class="hw-grid">
+  <div class="hw-box">
+    <strong>Homework #1: Cropping and Resizing Images &amp; Tonal</strong>
+    <ul>
+      <li><a href="HW1.jpg">HW1.jpg</a></li>
+    </ul>
+  </div>
+
+  <div class="hw-box">
+    <strong>Homework 2 - Cropping and Resizing Images</strong>
+    <ol>
+      <li>Image A</li>
+      <li>Image B</li>
+    </ol>
+  </div>
+
+  <div class="hw-box">
+    <strong>Homework #2: Depth of Field / Homework 3 - Depth of Field and Camera Raw</strong>
+    <ol>
+      <li>Depth of Field exercises</li>
+      <li>Field Blur exercise</li>
+    </ol>
+  </div>
+
+  <div class="hw-box">
+    <strong>Homework #3 &amp; 4: Social Campaign - Photomontage</strong>
+    <ul>
+      <li><a href="PHOTOMONTAGE HW.jpg">PHOTOMONTAGE HW.jpg</a></li>
+    </ul>
+  </div>
+
+  <div class="hw-box">
+    <strong>Homework 5: Emotive Eye &amp; Illustrated Environment / Homework #5 &amp; #6</strong>
+    <ol>
+      <li>Emotive Eye — <a href="01.png">01.png</a></li>
+      <li>Illustrated Environment — <a href="SHAPEHW (1)-2.jpg">SHAPEHW (1)-2.jpg</a></li>
+    </ol>
+  </div>
+
+  <div class="hw-box">
+    <strong>Homework #7 Two Animated GIFs</strong>
+  </div>
+
+  <div class="hw-box">
+    <strong>Homework #9 Interactive Story</strong>
+    <ul>
+      <li><a href="game.html">game.html</a></li>
+      <li><a href="Interactive_story_start.html">Interactive_story_start.html</a></li>
+    </ul>
+  </div>
 </div>
 
     <!-- Reading List Card -->
